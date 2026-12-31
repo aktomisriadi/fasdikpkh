@@ -701,7 +701,7 @@ function bodyRow(o,n){
   const v=[n,o.nikp,o.namap,o.niks,o.nisn,o.nama,o.bentuk,tingkatAngka(o.tingkat)];
   for(let i=0;i<3;i++) v.push("","","","","");
   v.push(o.ket,o.damping);
-  return v.map(String);
+  return v.map(x=>String(x).toUpperCase());
 }
 const LEFT=new Set([2,5,24]);
 const WIDTHS=[5.3,...COLS.slice(0,7).map(c=>c[2]),...[0,1,2].flatMap(()=>[6.2,6.5,7.5,6,6.5]),COLS[7][2],COLS[8][2]];
@@ -791,7 +791,7 @@ function layout(list){
     info.push({heights,breaks,pages:pages.length-first+1});
   });
   const n=pages.length;
-  for(let i=1;i<=n;i++){doc.setPage(i);text(`Halaman ${i} dari ${n}`,PW-MG,PH-4,7,false,"right")}
+  for(let i=1;i<=n;i++){doc.setPage(i);text(`HALAMAN ${i} DARI ${n}`,PW-MG,PH-4,7,false,"right")}
   return {doc,pages,info};
 }
 const selected=()=>{const gs=groups();return state.active<0?gs:[gs[state.active]]};
@@ -877,7 +877,7 @@ async function makeXlsx(){
       }
     });
     info[gi].breaks.forEach(i=>ws.getRow(9+i).addPageBreak());
-    ws.headerFooter.oddFooter="&R&8Halaman &P dari &N";
+    ws.headerFooter.oddFooter="&R&8HALAMAN &P DARI &N";
     ws.pageSetup.printArea=`A1:Y${9+g.rows.length}`;
     if(gi===gs.length-1){
       /* blok tanda tangan: titik-titik dan ( ... ) mengisi kolom C yang sama sehingga sejajar */
